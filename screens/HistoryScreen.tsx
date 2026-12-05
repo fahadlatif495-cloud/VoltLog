@@ -11,7 +11,7 @@ import { LineChart } from 'react-native-chart-kit';
 import SegmentedControl from '../components/SegmentedControl';
 import SessionRow from '../components/SessionRow';
 import SectionHeader from '../components/SectionHeader';
-import { colors, spacing, radius, typography, layout } from '../theme';
+import { colors, spacing, radius, typography } from '../theme';
 import {
   historyRanges,
   historyChart,
@@ -39,7 +39,7 @@ export default function HistoryScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + layout.tabBarHeight + spacing.xxl },
+          { paddingBottom: spacing.section },
         ]}
         showsVerticalScrollIndicator={false}
       >

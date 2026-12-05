@@ -40,7 +40,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
 
   const toggleAlert = (id: string, value: boolean) => {
     setAlerts((prev) => ({ ...prev, [id]: value }));
-    console.log(`Alert ${id}:`, value);
   };
 
   return (
@@ -108,7 +107,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
                   styles.row,
                   index < settingsData.length - 1 && styles.rowBorder,
                 ]}
-                onPress={() => console.log(item.label)}
               >
                 <Text
                   style={[styles.rowLabel, item.danger && styles.dangerText]}
@@ -135,7 +133,6 @@ export default function SettingsScreen({ navigation }: SettingsScreenProps) {
                   styles.row,
                   index < settingsApp.length - 1 && styles.rowBorder,
                 ]}
-                onPress={() => console.log(item.label)}
               >
                 <Text style={styles.rowLabel}>{item.label}</Text>
                 {item.value ? (

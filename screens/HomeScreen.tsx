@@ -17,7 +17,7 @@ import BatteryRing from '../components/BatteryRing';
 import StatCard from '../components/StatCard';
 import SessionRow from '../components/SessionRow';
 import SectionHeader from '../components/SectionHeader';
-import { colors, spacing, radius, typography, layout } from '../theme';
+import { colors, spacing, radius, typography } from '../theme';
 import { useDeviceBattery } from '../hooks/useDeviceBattery';
 import {
   battery,
@@ -51,7 +51,7 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + layout.tabBarHeight + spacing.xxl },
+          { paddingBottom: spacing.section },
         ]}
         showsVerticalScrollIndicator={false}
       >

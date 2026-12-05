@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LineChart } from 'react-native-chart-kit';
 import Svg, { Circle, Path } from 'react-native-svg';
 import SectionHeader from '../components/SectionHeader';
-import { colors, spacing, radius, typography, layout } from '../theme';
+import { colors, spacing, radius, typography } from '../theme';
 import { battery, habitReport, healthTrend } from '../data/dummy';
 import type { HabitStatus } from '../types';
 
@@ -60,7 +60,7 @@ export default function HealthScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + layout.tabBarHeight + spacing.xxl },
+          { paddingBottom: spacing.section },
         ]}
         showsVerticalScrollIndicator={false}
       >
