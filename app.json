@@ -10,6 +10,7 @@
       "supportsTablet": true
     },
     "android": {
+      "package": "com.mrfadi.voltlog",
       "adaptiveIcon": {
         "backgroundColor": "#121418",
         "foregroundImage": "./assets/android-icon-foreground.png",
