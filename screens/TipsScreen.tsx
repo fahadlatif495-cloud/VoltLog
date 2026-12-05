@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import TipCard from '../components/TipCard';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, spacing, radius, typography, layout } from '../theme';
 import { tips, chargeLimit } from '../data/dummy';
 
 const SLIDER_STEPS = [70, 75, 80, 85, 90, 95, 100] as const;
@@ -37,7 +37,7 @@ export default function TipsScreen() {
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + spacing.section },
+          { paddingBottom: insets.bottom + layout.tabBarHeight + spacing.xxl },
         ]}
         showsVerticalScrollIndicator={false}
       >

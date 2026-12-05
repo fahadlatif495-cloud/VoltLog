@@ -51,7 +51,7 @@ const styles = StyleSheet.create({
     borderRadius: radius.button - 2,
   },
   segmentActive: {
-    backgroundColor: colors.primaryTint,
+    backgroundColor: colors.primary,
   },
   label: {
     ...typography.body,
@@ -59,6 +59,6 @@ const styles = StyleSheet.create({
     fontFamily: 'Inter_600SemiBold',
   },
   labelActive: {
-    color: colors.primary,
+    color: colors.onPrimary,
   },
 });

@@ -39,12 +39,14 @@ const styles = StyleSheet.create({
   value: {
     ...typography.largeStat,
     fontSize: 22,
-    lineHeight: 22 * 1.4,
+    lineHeight: 26,
   },
   label: {
     ...typography.caption,
     color: colors.textSecondary,
-    marginTop: spacing.xs,
+    marginTop: spacing.sm,
+    textTransform: 'uppercase',
+    letterSpacing: 0.6,
   },
   caption: {
     ...typography.caption,

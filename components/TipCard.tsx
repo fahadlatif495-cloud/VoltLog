@@ -13,9 +13,9 @@ const ICON_MAP: Record<TipIconColor, string> = {
 
 const TINT_MAP: Record<TipIconColor, string> = {
   primary: colors.primaryTint,
-  warning: 'rgba(245,158,11,0.12)',
+  warning: colors.warningTint,
   charging: colors.chargingTint,
-  danger: 'rgba(239,68,68,0.12)',
+  danger: colors.dangerTint,
 };
 
 type TipCardProps = {
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
     backgroundColor: colors.primaryTint,
   },
   chipImportant: {
-    backgroundColor: 'rgba(245,158,11,0.12)',
+    backgroundColor: colors.warningTint,
   },
   chipText: {
     ...typography.caption,

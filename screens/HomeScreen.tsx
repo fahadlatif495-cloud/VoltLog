@@ -5,6 +5,7 @@ import {
   StyleSheet,
   ScrollView,
   Pressable,
+  Image,
   useWindowDimensions,
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -16,7 +17,8 @@ import BatteryRing from '../components/BatteryRing';
 import StatCard from '../components/StatCard';
 import SessionRow from '../components/SessionRow';
 import SectionHeader from '../components/SectionHeader';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, spacing, radius, typography, layout } from '../theme';
+import { useDeviceBattery } from '../hooks/useDeviceBattery';
 import {
   battery,
   weeklyBars,
@@ -38,6 +40,7 @@ type HomeScreenProps = {
 
 export default function HomeScreen({ navigation }: HomeScreenProps) {
   const insets = useSafeAreaInsets();
+  const deviceBattery = useDeviceBattery();
   const { width } = useWindowDimensions();
   const contentWidth = Math.min(width, 480);
   const recentSessions = chargingSessions.slice(0, 3);
@@ -48,13 +51,20 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
       <ScrollView
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: insets.bottom + spacing.section },
+          { paddingBottom: insets.bottom + layout.tabBarHeight + spacing.xxl },
         ]}
         showsVerticalScrollIndicator={false}
       >
         <View style={[styles.inner, { width: contentWidth }]}>
           <View style={styles.header}>
-            <Text style={styles.brand}>VoltLog</Text>
+            <View style={styles.brandRow}>
+              <Image
+                source={require('../assets/icon.png')}
+                style={styles.logo}
+                accessibilityLabel="VoltLog logo"
+              />
+              <Text style={styles.brand}>VoltLog</Text>
+            </View>
             <Pressable
               style={styles.settingsBtn}
               onPress={() => navigation.navigate('Settings')}
@@ -70,9 +80,10 @@ export default function HomeScreen({ navigation }: HomeScreenProps) {
 
           <View style={styles.heroCard}>
             <BatteryRing
-              percent={battery.level}
-              status={battery.status}
-              subtitle={`Full in ${battery.fullInMinutes} min`}
+              percent={deviceBattery.percent}
+              status={deviceBattery.status}
+              subtitle={deviceBattery.subtitle}
+              pluggedIn={deviceBattery.pluggedIn}
             />
           </View>
 
@@ -164,7 +175,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: spacing.lg,
+    paddingTop: spacing.md,
+    paddingBottom: spacing.lg,
+  },
+  brandRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  logo: {
+    width: 36,
+    height: 36,
+    borderRadius: 10,
   },
   brand: {
     ...typography.screenTitle,
@@ -207,7 +229,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-end',
     justifyContent: 'space-between',
-    height: 132,
+    height: 128,
     gap: spacing.sm,
   },
   barCol: {
@@ -217,17 +239,18 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   barTrack: {
+    width: 10,
     flex: 1,
-    width: '100%',
     justifyContent: 'flex-end',
-    alignItems: 'center',
+    borderRadius: radius.chip,
+    backgroundColor: colors.elevated,
+    overflow: 'hidden',
   },
   barFill: {
-    width: '70%',
-    maxWidth: 28,
+    width: '100%',
     borderRadius: radius.chip,
     backgroundColor: colors.primary,
-    opacity: 0.45,
+    opacity: 0.35,
   },
   barFillToday: {
     opacity: 1,

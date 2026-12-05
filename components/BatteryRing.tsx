@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, typography, layout, spacing } from '../theme';
+import { colors, typography, layout, spacing, radius } from '../theme';
 
 const STROKE = 14;
 const SIZE = layout.batteryRingSize;
@@ -10,18 +10,22 @@ const RADIUS = (SIZE - STROKE) / 2;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
 
 type BatteryRingProps = {
-  percent?: number;
-  status?: string;
-  subtitle?: string;
+  percent: number | null;
+  status: string;
+  subtitle: string;
+  pluggedIn?: boolean;
 };
 
 export default function BatteryRing({
-  percent = 78,
-  status = 'Charging',
-  subtitle = 'Full in 38 min',
+  percent,
+  status,
+  subtitle,
+  pluggedIn = false,
 }: BatteryRingProps) {
-  const progress = Math.min(Math.max(percent, 0), 100) / 100;
+  const known = percent !== null;
+  const progress = known ? Math.min(Math.max(percent, 0), 100) / 100 : 0;
   const strokeDashoffset = CIRCUMFERENCE * (1 - progress);
+  const statusColor = pluggedIn ? colors.charging : colors.textSecondary;
 
   return (
     <View style={styles.wrapper}>
@@ -48,10 +52,19 @@ export default function BatteryRing({
         />
       </Svg>
       <View style={styles.center}>
-        <Text style={styles.percent}>{`${percent}%`}</Text>
-        <View style={styles.statusRow}>
-          <Ionicons name="flash" size={16} color={colors.charging} />
-          <Text style={styles.status}>{status}</Text>
+        <Text style={styles.percent}>{known ? `${percent}%` : '—'}</Text>
+        <View
+          style={[
+            styles.statusRow,
+            !pluggedIn && styles.statusRowIdle,
+          ]}
+        >
+          <Ionicons
+            name={pluggedIn ? 'flash' : 'battery-half'}
+            size={16}
+            color={statusColor}
+          />
+          <Text style={[styles.status, { color: statusColor }]}>{status}</Text>
         </View>
         <Text style={styles.subtitle}>{subtitle}</Text>
       </View>
@@ -82,11 +95,19 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: spacing.xs,
-    marginTop: -spacing.sm,
+    marginTop: spacing.sm,
+    backgroundColor: colors.chargingTint,
+    borderRadius: radius.chip,
+    paddingHorizontal: spacing.sm,
+    paddingVertical: 3,
+  },
+  statusRowIdle: {
+    backgroundColor: colors.elevated,
   },
   status: {
-    ...typography.cardTitle,
+    ...typography.caption,
     color: colors.charging,
+    fontFamily: 'Inter_600SemiBold',
   },
   subtitle: {
     ...typography.caption,

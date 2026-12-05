@@ -8,9 +8,6 @@ import type {
 } from '../types';
 
 export const battery = {
-  level: 78,
-  status: 'Charging',
-  fullInMinutes: 38,
   health: 87,
   cycles: 214,
   todayCharges: 2,

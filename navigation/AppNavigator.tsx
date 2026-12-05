@@ -47,8 +47,9 @@ function MainTabs() {
         tabBarInactiveTintColor: colors.textMuted,
         tabBarStyle: [
           styles.tabBar,
-          { height: layout.tabBarHeight + bottomPad, paddingBottom: bottomPad },
+          { bottom: bottomPad },
         ],
+        safeAreaInsets: { bottom: 0 },
         tabBarLabelStyle: styles.tabLabel,
         tabBarIcon: ({ color, size }) => (
           <Ionicons name={TAB_ICONS[route.name]} size={size} color={color} />
@@ -80,10 +81,22 @@ export default function AppNavigator() {
 
 const styles = StyleSheet.create({
   tabBar: {
-    backgroundColor: colors.card,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-    paddingTop: 8,
+    position: 'absolute',
+    left: 16,
+    right: 16,
+    height: layout.tabBarHeight,
+    backgroundColor: colors.elevated,
+    borderTopWidth: 0,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: 22,
+    paddingTop: 6,
+    paddingBottom: 6,
+    elevation: 8,
+    shadowColor: '#000000',
+    shadowOpacity: 0.35,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
   },
   tabLabel: {
     fontFamily: 'Inter_600SemiBold',

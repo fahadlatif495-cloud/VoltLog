@@ -1,19 +1,23 @@
 import type { TextStyle } from 'react-native';
 
 export const colors = {
-  background: '#0B1220',
-  card: '#121B2F',
-  elevated: '#1A2540',
-  border: '#243352',
-  primary: '#22C55E',
-  primaryTint: 'rgba(34,197,94,0.12)',
-  charging: '#38BDF8',
-  chargingTint: 'rgba(56,189,248,0.12)',
-  warning: '#F59E0B',
-  danger: '#EF4444',
-  textPrimary: '#F1F5F9',
-  textSecondary: '#94A3B8',
-  textMuted: '#64748B',
+  background: '#09090B',
+  card: '#141418',
+  elevated: '#1E1E24',
+  border: '#2C2C34',
+  primary: '#D6FF4A',
+  onPrimary: '#14160A',
+  primaryTint: 'rgba(214,255,74,0.14)',
+  primaryRgb: '214, 255, 74',
+  charging: '#7DD3FC',
+  chargingTint: 'rgba(125,211,252,0.14)',
+  warning: '#F5C16C',
+  warningTint: 'rgba(245,193,108,0.16)',
+  danger: '#FF6B6B',
+  dangerTint: 'rgba(255,107,107,0.14)',
+  textPrimary: '#F5F5F4',
+  textSecondary: '#A8A8B3',
+  textMuted: '#6E6E7A',
 } as const;
 
 export const spacing = {
@@ -25,71 +29,74 @@ export const spacing = {
   xxl: 28,
   screen: 20,
   card: 16,
-  cardGap: 12,
-  section: 28,
+  cardGap: 10,
+  section: 24,
 } as const;
 
 export const radius = {
-  card: 20,
+  card: 18,
   hero: 28,
   button: 14,
   chip: 999,
-  icon: 12,
+  icon: 14,
 } as const;
 
 export const typography: Record<string, TextStyle> = {
   heroNumber: {
     fontFamily: 'Inter_700Bold',
-    fontSize: 56,
-    lineHeight: 56 * 1.4,
+    fontSize: 52,
+    lineHeight: 56,
+    letterSpacing: -1.5,
     color: colors.textPrimary,
   },
   largeStat: {
     fontFamily: 'Inter_700Bold',
-    fontSize: 28,
-    lineHeight: 28 * 1.4,
+    fontSize: 26,
+    lineHeight: 30,
+    letterSpacing: -0.6,
     color: colors.textPrimary,
   },
   screenTitle: {
     fontFamily: 'Inter_700Bold',
-    fontSize: 24,
-    lineHeight: 24 * 1.4,
+    fontSize: 28,
+    lineHeight: 34,
+    letterSpacing: -0.6,
     color: colors.textPrimary,
   },
   sectionHeading: {
     fontFamily: 'Inter_600SemiBold',
-    fontSize: 18,
-    lineHeight: 18 * 1.4,
+    fontSize: 17,
+    lineHeight: 22,
     color: colors.textPrimary,
   },
   cardTitle: {
     fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 16 * 1.4,
+    fontSize: 15,
+    lineHeight: 20,
     color: colors.textPrimary,
   },
   body: {
     fontFamily: 'Inter_400Regular',
     fontSize: 14,
-    lineHeight: 14 * 1.4,
+    lineHeight: 20,
     color: colors.textPrimary,
   },
   caption: {
     fontFamily: 'Inter_400Regular',
     fontSize: 12,
-    lineHeight: 12 * 1.4,
+    lineHeight: 16,
     color: colors.textMuted,
   },
   button: {
     fontFamily: 'Inter_600SemiBold',
-    fontSize: 16,
-    lineHeight: 16 * 1.4,
-    color: colors.textPrimary,
+    fontSize: 15,
+    lineHeight: 20,
+    color: colors.onPrimary,
   },
 };
 
 export const layout = {
-  tabBarHeight: 68,
+  tabBarHeight: 64,
   batteryRingSize: 220,
   sessionIconSize: 44,
 } as const;

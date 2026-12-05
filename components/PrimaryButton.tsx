@@ -55,13 +55,13 @@ const styles = StyleSheet.create({
     borderColor: colors.border,
   },
   danger: {
-    backgroundColor: 'rgba(239,68,68,0.12)',
+    backgroundColor: colors.dangerTint,
     borderWidth: 1,
     borderColor: colors.danger,
   },
   label: {
     ...typography.button,
-    color: colors.background,
+    color: colors.onPrimary,
   },
   ghostLabel: {
     color: colors.textPrimary,
