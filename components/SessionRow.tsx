@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius, typography, layout } from '../theme';
+import { colors, fonts, spacing, radius, typography, layout } from '../theme';
 import type { ChargingSession, SessionBadge } from '../types';
 
 const BADGE_COLORS: Record<SessionBadge, string> = {
@@ -88,6 +88,6 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     ...typography.caption,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
 });

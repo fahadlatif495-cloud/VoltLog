@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import Svg, { Circle } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, typography, layout, spacing, radius } from '../theme';
+import { colors, fonts, typography, layout, spacing, radius } from '../theme';
 
 const STROKE = 14;
 const SIZE = layout.batteryRingSize;
@@ -107,7 +107,7 @@ const styles = StyleSheet.create({
   status: {
     ...typography.caption,
     color: colors.charging,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   subtitle: {
     ...typography.caption,

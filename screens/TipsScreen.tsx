@@ -10,7 +10,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import TipCard from '../components/TipCard';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, fonts, spacing, radius, typography } from '../theme';
 import { tips, chargeLimit } from '../data/dummy';
 
 const SLIDER_STEPS = [70, 75, 80, 85, 90, 95, 100] as const;
@@ -220,7 +220,7 @@ const styles = StyleSheet.create({
   },
   stepTextActive: {
     color: colors.primary,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   stepDisabled: {
     opacity: 0.4,

@@ -792,10 +792,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@expo-google-fonts/inter@npm:^0.4.2":
+"@expo-google-fonts/plus-jakarta-sans@npm:^0.4.2":
   version: 0.4.2
-  resolution: "@expo-google-fonts/inter@npm:0.4.2"
-  checksum: 10c0/a88e6d1321584055d2fa265861795d55ec04b64d9726ecb60fd11a970252d23a1fd8c1febab7b587eb8ec699071d35c38c591625e44a2826c1e0e18bb1aa1946
+  resolution: "@expo-google-fonts/plus-jakarta-sans@npm:0.4.2"
+  checksum: 10c0/a2c90e344dd974c6f332b3285173ac28b0de5e37517d5ea959117578ae02550720ab233417d7da42637db7ebbfded86648814198795ca35bd2b49fc164084bb7
   languageName: node
   linkType: hard
 
@@ -5199,7 +5199,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "voltlog@workspace:."
   dependencies:
-    "@expo-google-fonts/inter": "npm:^0.4.2"
+    "@expo-google-fonts/plus-jakarta-sans": "npm:^0.4.2"
     "@expo/vector-icons": "npm:^15.0.2"
     "@react-navigation/bottom-tabs": "npm:^7.22.0"
     "@react-navigation/native": "npm:^7.5.2"

@@ -1,7 +1,7 @@
 import React from 'react';
 import { View, Text, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, fonts, spacing, radius, typography } from '../theme';
 import type { Tip, TipIconColor } from '../types';
 
 const ICON_MAP: Record<TipIconColor, string> = {
@@ -111,7 +111,7 @@ const styles = StyleSheet.create({
   },
   chipText: {
     ...typography.caption,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   chipTextEasy: {
     color: colors.primary,

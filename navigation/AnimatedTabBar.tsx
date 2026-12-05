@@ -9,7 +9,7 @@ import {
 import { Ionicons } from '@expo/vector-icons';
 import type { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { colors, layout } from '../theme';
+import { colors, fonts, layout } from '../theme';
 import type { IoniconName, MainTabParamList } from '../types';
 
 const TAB_ICONS: Record<keyof MainTabParamList, IoniconName> = {
@@ -170,7 +170,7 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   label: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
     fontSize: 11,
   },
 });

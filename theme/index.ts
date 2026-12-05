@@ -41,54 +41,60 @@ export const radius = {
   icon: 14,
 } as const;
 
+export const fonts = {
+  regular: 'PlusJakartaSans_400Regular',
+  semibold: 'PlusJakartaSans_600SemiBold',
+  bold: 'PlusJakartaSans_700Bold',
+} as const;
+
 export const typography: Record<string, TextStyle> = {
   heroNumber: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: fonts.bold,
     fontSize: 52,
     lineHeight: 56,
     letterSpacing: -1.5,
     color: colors.textPrimary,
   },
   largeStat: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: fonts.bold,
     fontSize: 26,
     lineHeight: 30,
     letterSpacing: -0.6,
     color: colors.textPrimary,
   },
   screenTitle: {
-    fontFamily: 'Inter_700Bold',
+    fontFamily: fonts.bold,
     fontSize: 28,
     lineHeight: 34,
     letterSpacing: -0.6,
     color: colors.textPrimary,
   },
   sectionHeading: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
     fontSize: 17,
     lineHeight: 22,
     color: colors.textPrimary,
   },
   cardTitle: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
     fontSize: 15,
     lineHeight: 20,
     color: colors.textPrimary,
   },
   body: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: fonts.regular,
     fontSize: 14,
     lineHeight: 20,
     color: colors.textPrimary,
   },
   caption: {
-    fontFamily: 'Inter_400Regular',
+    fontFamily: fonts.regular,
     fontSize: 12,
     lineHeight: 16,
     color: colors.textMuted,
   },
   button: {
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
     fontSize: 15,
     lineHeight: 20,
     color: colors.onPrimary,

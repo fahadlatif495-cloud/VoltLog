@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, spacing, typography } from '../theme';
+import { colors, fonts, spacing, typography } from '../theme';
 
 type SectionHeaderProps = {
   title: string;
@@ -38,6 +38,6 @@ const styles = StyleSheet.create({
   action: {
     ...typography.body,
     color: colors.primary,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
 });

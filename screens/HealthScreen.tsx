@@ -10,7 +10,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { LineChart } from 'react-native-chart-kit';
 import Svg, { Circle, Path } from 'react-native-svg';
 import SectionHeader from '../components/SectionHeader';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, fonts, spacing, radius, typography } from '../theme';
 import { battery, habitReport, healthTrend } from '../data/dummy';
 import type { HabitStatus } from '../types';
 
@@ -213,7 +213,7 @@ const styles = StyleSheet.create({
   badgeText: {
     ...typography.caption,
     color: colors.textSecondary,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   heroCard: {
     backgroundColor: colors.card,
@@ -240,7 +240,7 @@ const styles = StyleSheet.create({
   gaugeCaption: {
     ...typography.body,
     color: colors.primary,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   section: {
     marginTop: spacing.section,

@@ -17,7 +17,7 @@ import BatteryRing from '../components/BatteryRing';
 import StatCard from '../components/StatCard';
 import SessionRow from '../components/SessionRow';
 import SectionHeader from '../components/SectionHeader';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, fonts, spacing, radius, typography } from '../theme';
 import { useDeviceBattery } from '../hooks/useDeviceBattery';
 import {
   battery,
@@ -261,7 +261,7 @@ const styles = StyleSheet.create({
   },
   barLabelToday: {
     color: colors.primary,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   tipCard: {
     marginTop: spacing.section,

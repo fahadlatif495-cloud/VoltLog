@@ -1,6 +1,6 @@
 import React from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
-import { colors, spacing, radius, typography } from '../theme';
+import { colors, fonts, spacing, radius, typography } from '../theme';
 
 type SegmentedControlProps<T extends string> = {
   options: readonly T[];
@@ -56,7 +56,7 @@ const styles = StyleSheet.create({
   label: {
     ...typography.body,
     color: colors.textMuted,
-    fontFamily: 'Inter_600SemiBold',
+    fontFamily: fonts.semibold,
   },
   labelActive: {
     color: colors.onPrimary,
